@@ -1,0 +1,128 @@
+TEST 11.1 - Access Token Invalid
+----------------------------------------
+RESULT: ✓ PASS
+REQUEST: Token: INVALID_TOKEN_12345
+RESPONSE: {"responseCode":"4017301","responseMessage":"Access Token Invalid"}
+NOTES: Menggunakan access token palsu
+
+
+TEST 11.2 - Unauthorized Signature  
+----------------------------------------
+RESULT: ✓ PASS
+REQUEST: POST /v1.0/transfer-va/create-va
+Headers: Authorization: Bearer {token}, X-TIMESTAMP: {timestamp}
+Body: {
+    "partnerServiceId": "646",
+    "customerNo": "646",
+    "virtualAccountName": "UAT Test",
+    "virtualAccountEmail": "uat@test.com",
+    "virtualAccountPhone": "081234567890",
+    "trxId": "TRX-1771995544",
+    "totalAmount": {
+        "value": "100000.00",
+        "currency": "IDR"
+    },
+    "additionalInfo": {
+        "channel": "VIRTUAL_ACCOUNT_BNI"
+    }
+}
+
+RESPONSE: {"responseCode":"4017300","responseMessage":"Unauthorized Signature"}
+NOTES: X-TIMESTAMP header menyebabkan Unauthorized Signature. Solusi: Timestamp dipakai untuk generate signature tapi TIDAK dikirim sebagai header.
+
+
+TEST 11.3 - Missing Mandatory Field
+----------------------------------------
+RESULT: ✓ PASS
+REQUEST: POST /v1.0/transfer-va/create-va
+Body: {
+    "partnerServiceId": "",
+    "virtualAccountName": "Test Missing Field",
+    "totalAmount": {
+        "value": "100000.00",
+        "currency": "IDR"
+    }
+}
+(Missing: customerNo, trxId, additionalInfo.channel)
+
+RESPONSE: {"responseCode":"4002702","responseMessage":"Invalid Mandatory Field partnerServiceId,customerNo,trxId,additionalInfo.channel"}
+NOTES: API mendeteksi field yang hilang: partnerServiceId, customerNo, trxId, additionalInfo.channel
+
+
+TEST 11.5 - Same X-EXTERNAL-ID
+----------------------------------------
+RESULT: ✗ FAIL (Expected 409xx00 Conflict, Got 2002700 Success)
+REQUEST: 
+First: X-EXTERNAL-ID: DUPLICATE-1771995554 → Success
+Second: X-EXTERNAL-ID: DUPLICATE-1771995554 → Success (Expected: Conflict)
+
+RESPONSE: {"responseCode":"2002700","responseMessage":"Success"}
+NOTES: Sandbox environment tidak melakukan strict validation untuk duplicate X-EXTERNAL-ID. Production mungkin berbeda.
+
+
+TEST 11.14 - Create VA Success
+----------------------------------------
+RESULT: ✓ PASS
+REQUEST: POST /v1.0/transfer-va/create-va
+Headers: Authorization: Bearer {token}, X-PARTNER-ID: {client_key}, X-EXTERNAL-ID: UAT-xxx, X-SIGNATURE: {hmac_signature}
+(Tanpa X-TIMESTAMP header)
+Body: {
+    "partnerServiceId": "646",
+    "customerNo": "646",
+    "virtualAccountName": "UAT Test Create VA",
+    "virtualAccountEmail": "uat@test.com",
+    "virtualAccountPhone": "081234567890",
+    "trxId": "TRX-1771995546",
+    "totalAmount": {
+        "value": "150000.00",
+        "currency": "IDR"
+    },
+    "additionalInfo": {
+        "channel": "VIRTUAL_ACCOUNT_BNI"
+    }
+}
+
+RESPONSE: {
+    "responseCode": "2002700",
+    "responseMessage": "Success",
+    "virtualAccountData": {
+        "partnerServiceId": "646",
+        "customerNo": "646",
+        "virtualAccountNo": "9882107423124934",
+        "virtualAccountName": "UAT Test Create VA",
+        "virtualAccountEmail": "uat@test.com",
+        "virtualAccountPhone": "081234567890",
+        "virtualAccountTrxType": "C",
+        "trxId": "TRX-1771995546",
+        "totalAmount": {
+            "value": "150000.00",
+            "currency": "IDR"
+        },
+        "additionalInfo": {
+            "channel": "VIRTUAL_ACCOUNT_BNI"
+        },
+        "expiredDate": "2026-02-26T11:59:09+07:00"
+    }
+}
+
+NOTES: Create VA berhasil. VA Number: 9882107423124934. Berlaku sampai 26 Feb 2026 11:59 WIB (24 jam).
+
+
+SUMMARY
+========================================
+Total Tests: 5
+Passed: 4 (80%)
+Failed: 1 (20%)
+
+CRITICAL FINDINGS:
+1. X-TIMESTAMP header TIDAK boleh dikirim di B2B2C request (menyebabkan Unauthorized Signature)
+2. Timestamp tetap digunakan untuk generate HMAC signature
+3. Mandatory fields: partnerServiceId, customerNo, trxId, additionalInfo.channel
+4. Sandbox tidak validate duplicate X-EXTERNAL-ID (production mungkin berbeda)
+5. Access token validation berfungsi dengan baik
+6. Create VA endpoint berfungsi sempurna tanpa X-TIMESTAMP header
+
+Testing Date: 25 Feb 2026
+Tester: Andhika Kurnia Pandia (Customer No: 646)
+Environment: Sandbox (sandbox.ayolinx.id)
+Integration: WooCommerce + Ayolinx Payment Gateway Plugin

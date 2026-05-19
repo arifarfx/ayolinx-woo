@@ -1,0 +1,133 @@
+======================================================================
+DETAILED REQUEST LOG FOR AYOLINX SUPPORT
+Customer No: 646 | Environment: Sandbox
+======================================================================
+
+MASALAH:
+- B2B Access Token: BERHASIL (HTTP 200, responseCode 2007300)
+- B2B2C Create Payment: GAGAL (HTTP 200, responseCode 4017300 "Unauthorized Signature")
+
+======================================================================
+STEP 1: GET ACCESS TOKEN (B2B) - BERHASIL
+======================================================================
+
+[REQUEST]
+URL: https://sandbox.ayolinx.id/v1.0/access-token/b2b
+Method: POST
+
+[HEADERS]
+X-CLIENT-KEY: CKSandbox-b50ed43d-3a1f-4f7b-8f10-b916ff9cfeb7
+X-TIMESTAMP: 2026-02-25T08:07:29+07:00
+
+[BODY]
+{"grantType":"client_credentials"}
+
+[SIGNATURE GENERATION - B2B]
+Algorithm: RSA SHA256 dengan private key
+Format: {client_key}|{timestamp}
+
+String to Sign:
+CKSandbox-b50ed43d-3a1f-4f7b-8f10-b916ff9cfeb7|2026-02-25T08:07:29+07:00
+
+X-SIGNATURE:
+Vw54+5T7mCNpDoXRvPAwLwwUq8w+EqZNH29nconl3uxF/EdXBtrV54hUkJIMjL1ZYX4X2ZWUhBYnAKhuxWshADRy32vtTXVqXof49MRbdUzh5kysCw1x+Rz/dqXSD0s5HLCenKy4rtkqoe6Mm2PL2kpLU8hwiGFsrCqdMHRju5UbxxwTrpK07OUIYADhwhLUF3IUImUcYR9CixunMKZReo04vBaB5thiXqpgJuZd6jhzY5i+H1y30NBmxo9qQ7pYFa2xkLzVrl7JXgcMsDQ3/wKNhhCllGCCIOdKAP7Bc5DG04DphRq9+IvmcS4a0x2mkP/lB2ER07bGa0bIxlaz+Q==
+
+[RESPONSE]
+HTTP Status: 200
+{
+    "responseCode": "2007300",
+    "responseMessage": "Successful",
+    "accessToken": "d573f4617fc46903a8d59a99d12ad824",
+    "tokenType": "Bearer",
+    "expiresIn": "3600"
+}
+
+HASIL: BERHASIL - Access Token diperoleh
+
+
+======================================================================
+STEP 2: CREATE PAYMENT (B2B2C) - GAGAL
+======================================================================
+
+[REQUEST]
+URL: https://sandbox.ayolinx.id/v1.0/transfer-va/create-va
+Method: POST
+
+[HEADERS]
+Authorization: Bearer d573f4617fc46903a8d59a99d12ad824
+X-PARTNER-ID: CKSandbox-b50ed43d-3a1f-4f7b-8f10-b916ff9cfeb7
+X-EXTERNAL-ID: EXT-1771981650-23adde
+X-TIMESTAMP: 2026-02-25T08:07:30+07:00
+
+[BODY]
+{"partnerServiceId":"646","customerNo":"30","virtualAccountNo":"","virtualAccountName":"Test Customer","trxId":"TRX-1771981650","virtualAccountTrxType":"C","totalAmount":{"value":"100.00","currency":"IDR"},"additionalInfo":{"channel":"VIRTUAL_ACCOUNT_BNI"}}
+
+Body (format rapi):
+{
+    "partnerServiceId": "646",
+    "customerNo": "30",
+    "virtualAccountNo": "",
+    "virtualAccountName": "Test Customer",
+    "trxId": "TRX-1771981650",
+    "virtualAccountTrxType": "C",
+    "totalAmount": {
+        "value": "100.00",
+        "currency": "IDR"
+    },
+    "additionalInfo": {
+        "channel": "VIRTUAL_ACCOUNT_BNI"
+    }
+}
+
+[SIGNATURE GENERATION - B2B2C]
+Algorithm: HMAC SHA256 dengan client_secret
+Client Secret: SKSandbox-989cf5f8-5170-4ebc-853d-756c3be3fcb2
+Format: {method}:{endpoint}:{token}:{body_hash}:{timestamp}
+
+Body SHA256 Hash (lowercase):
+378e0c19ae313b80a47a1664feb48a499f63856ae0221ca5269a257894c442ef
+
+Komponen String to Sign:
+  - Method: POST
+  - Endpoint: /v1.0/transfer-va/create-va
+  - Access Token: d573f4617fc46903a8d59a99d12ad824
+  - Body Hash: 378e0c19ae313b80a47a1664feb48a499f63856ae0221ca5269a257894c442ef
+  - Timestamp: 2026-02-25T08:07:30+07:00
+
+String to Sign (lengkap):
+POST:/v1.0/transfer-va/create-va:d573f4617fc46903a8d59a99d12ad824:378e0c19ae313b80a47a1664feb48a499f63856ae0221ca5269a257894c442ef:2026-02-25T08:07:30+07:00
+
+X-SIGNATURE:
+hzid9lQS+uuHP469IVwWxP8mkpynmN5E3YvLBIKNiJg=
+
+[RESPONSE]
+HTTP Status: 200
+{
+    "responseCode": "4017300",
+    "responseMessage": "Unauthorized Signature"
+}
+
+HASIL: GAGAL - Unauthorized Signature
+
+
+======================================================================
+KESIMPULAN
+======================================================================
+
+1. B2B signature BERHASIL (access token diperoleh)
+   - Ini membuktikan: kredensial benar, IP sudah whitelisted, koneksi OK
+
+2. B2B2C signature DITOLAK oleh server Ayolinx
+   - String to sign sudah sesuai dokumentasi
+   - Body structure sudah sesuai contoh API
+   - HMAC SHA256 dengan client_secret sudah benar
+   - Timezone Asia/Jakarta sudah benar
+
+3. Semua verifikasi lokal LULUS tapi server tetap reject
+
+MOHON BANTUAN AYOLINX:
+- Apakah public key kami sudah terdaftar dengan benar?
+- Apakah format string to sign yang kami kirim sudah sesuai?
+- Apakah ada ketidaksesuaian di sistem sandbox?
+
+Terima kasih atas bantuannya.

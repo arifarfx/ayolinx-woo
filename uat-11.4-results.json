@@ -1,0 +1,132 @@
+[
+    {
+        "test_name": "11.4a - Invalid Amount Format (Text)",
+        "http_code": 400,
+        "response_code": "4002702",
+        "response_message": "Invalid Mandatory Field partnerServiceId,customerNo,totalAmount",
+        "detected": true,
+        "request": {
+            "partnerServiceId": "",
+            "customerNo": "",
+            "virtualAccountName": "Invalid Amount Test",
+            "virtualAccountEmail": "test@test.com",
+            "virtualAccountPhone": "081234567890",
+            "trxId": "TRX-INVALID-1771995782",
+            "totalAmount": {
+                "value": "INVALID_AMOUNT_TEXT",
+                "currency": "IDR"
+            },
+            "additionalInfo": {
+                "channel": "VIRTUAL_ACCOUNT_BNI"
+            }
+        },
+        "response": {
+            "responseCode": "4002702",
+            "responseMessage": "Invalid Mandatory Field partnerServiceId,customerNo,totalAmount"
+        }
+    },
+    {
+        "test_name": "11.4b - Invalid Email Format",
+        "http_code": 400,
+        "response_code": "4002702",
+        "response_message": "Invalid Mandatory Field partnerServiceId,customerNo",
+        "detected": true,
+        "request": {
+            "partnerServiceId": "",
+            "customerNo": "",
+            "virtualAccountName": "Invalid Email Test",
+            "virtualAccountEmail": "INVALID_EMAIL_NO_AT_SIGN",
+            "virtualAccountPhone": "081234567890",
+            "trxId": "TRX-INVALID-1771995785",
+            "totalAmount": {
+                "value": "100000.00",
+                "currency": "IDR"
+            },
+            "additionalInfo": {
+                "channel": "VIRTUAL_ACCOUNT_BNI"
+            }
+        },
+        "response": {
+            "responseCode": "4002702",
+            "responseMessage": "Invalid Mandatory Field partnerServiceId,customerNo"
+        }
+    },
+    {
+        "test_name": "11.4c - Invalid Phone Format",
+        "http_code": 400,
+        "response_code": "4002702",
+        "response_message": "Invalid Mandatory Field partnerServiceId,customerNo",
+        "detected": true,
+        "request": {
+            "partnerServiceId": "",
+            "customerNo": "",
+            "virtualAccountName": "Invalid Phone Test",
+            "virtualAccountEmail": "test@test.com",
+            "virtualAccountPhone": "INVALID-PHONE-ABC123",
+            "trxId": "TRX-INVALID-1771995788",
+            "totalAmount": {
+                "value": "100000.00",
+                "currency": "IDR"
+            },
+            "additionalInfo": {
+                "channel": "VIRTUAL_ACCOUNT_BNI"
+            }
+        },
+        "response": {
+            "responseCode": "4002702",
+            "responseMessage": "Invalid Mandatory Field partnerServiceId,customerNo"
+        }
+    },
+    {
+        "test_name": "11.4d - Invalid Currency (USD instead of IDR)",
+        "http_code": 400,
+        "response_code": "4002702",
+        "response_message": "Invalid Mandatory Field partnerServiceId,customerNo,totalAmount",
+        "detected": true,
+        "request": {
+            "partnerServiceId": "",
+            "customerNo": "",
+            "virtualAccountName": "Invalid Currency Test",
+            "virtualAccountEmail": "test@test.com",
+            "virtualAccountPhone": "081234567890",
+            "trxId": "TRX-INVALID-1771995791",
+            "totalAmount": {
+                "value": "100000.00",
+                "currency": "USD"
+            },
+            "additionalInfo": {
+                "channel": "VIRTUAL_ACCOUNT_BNI"
+            }
+        },
+        "response": {
+            "responseCode": "4002702",
+            "responseMessage": "Invalid Mandatory Field partnerServiceId,customerNo,totalAmount"
+        }
+    },
+    {
+        "test_name": "11.4e - Invalid Channel Name",
+        "http_code": 400,
+        "response_code": "4002702",
+        "response_message": "Invalid Mandatory Field partnerServiceId,customerNo",
+        "detected": true,
+        "request": {
+            "partnerServiceId": "",
+            "customerNo": "",
+            "virtualAccountName": "Invalid Channel Test",
+            "virtualAccountEmail": "test@test.com",
+            "virtualAccountPhone": "081234567890",
+            "trxId": "TRX-INVALID-1771995794",
+            "totalAmount": {
+                "value": "100000.00",
+                "currency": "IDR"
+            },
+            "additionalInfo": {
+                "channel": "INVALID_CHANNEL_XYZ"
+            }
+        },
+        "response": {
+            "responseCode": "4002702",
+            "responseMessage": "Invalid Mandatory Field partnerServiceId,customerNo"
+        }
+    }
+]

@@ -1,0 +1,42 @@
+[
+    {
+        "test_id": "11.6",
+        "service": "Inquiry VA",
+        "scenario": "Valid Inquiry VA",
+        "expected": "responseCode 2002700 - Success",
+        "request": "{\"virtualAccountNo\":\"9882107423124950\",\"partnerServiceId\":\"646\",\"customerNo\":\"646\"}",
+        "response": "{\"responseCode\":5005503,\"responseMessage\":\"Query Transaction Not Found\"}",
+        "result": "FAIL",
+        "notes": "Query Transaction Not Found"
+    },
+    {
+        "test_id": "11.7",
+        "service": "Inquiry VA",
+        "scenario": "Invalid VA Number",
+        "expected": "responseCode 4042712 - Not Found",
+        "request": "{\"virtualAccountNo\":\"9999999999999999\",\"partnerServiceId\":\"646\",\"customerNo\":\"646\"}",
+        "response": "{\"responseCode\":\"4002802\",\"responseMessage\":\"Invalid Mandatory Field originalPartnerReferenceNo\"}",
+        "result": "FAIL",
+        "notes": "Invalid Mandatory Field originalPartnerReferenceNo"
+    },
+    {
+        "test_id": "11.8",
+        "service": "Inquiry VA",
+        "scenario": "Invalid Partner Service ID",
+        "expected": "responseCode 4042711 - Partner Not Found",
+        "request": "{\"virtualAccountNo\":\"9882107423124950\",\"partnerServiceId\":\"999\",\"customerNo\":\"646\"}",
+        "response": "{\"responseCode\":\"4002802\",\"responseMessage\":\"Invalid Mandatory Field originalPartnerReferenceNo\"}",
+        "result": "FAIL",
+        "notes": "Invalid Mandatory Field originalPartnerReferenceNo"
+    },
+    {
+        "test_id": "11.9",
+        "service": "Inquiry VA",
+        "scenario": "Missing virtualAccountNo",
+        "expected": "responseCode 4002702 - Invalid Mandatory Field",
+        "request": "{\"virtualAccountNo\":\"\",\"partnerServiceId\":\"646\",\"customerNo\":\"646\"}",
+        "response": "{\"responseCode\":\"4002802\",\"responseMessage\":\"Invalid Mandatory Field originalPartnerReferenceNo\"}",
+        "result": "FAIL",
+        "notes": "Invalid Mandatory Field originalPartnerReferenceNo"
+    }
+]

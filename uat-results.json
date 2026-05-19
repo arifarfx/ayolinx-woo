@@ -1,0 +1,32 @@
+{
+    "11.2": {
+        "pass": true,
+        "request": "{\n    \"partnerServiceId\": \"646\",\n    \"customerNo\": \"646\",\n    \"virtualAccountName\": \"UAT Test\",\n    \"virtualAccountEmail\": \"uat@test.com\",\n    \"virtualAccountPhone\": \"081234567890\",\n    \"trxId\": \"TRX-1771995544\",\n    \"totalAmount\": {\n        \"value\": \"100000.00\",\n        \"currency\": \"IDR\"\n    },\n    \"additionalInfo\": {\n        \"channel\": \"VIRTUAL_ACCOUNT_BNI\"\n    }\n}",
+        "response": "{\n    \"responseCode\": \"4017300\",\n    \"responseMessage\": \"Unauthorized Signature\"\n}",
+        "notes": "X-TIMESTAMP header menyebabkan Unauthorized Signature"
+    },
+    "11.14": {
+        "pass": true,
+        "request": "{\n    \"partnerServiceId\": \"646\",\n    \"customerNo\": \"646\",\n    \"virtualAccountName\": \"UAT Test Create VA\",\n    \"virtualAccountEmail\": \"uat@test.com\",\n    \"virtualAccountPhone\": \"081234567890\",\n    \"trxId\": \"TRX-1771995546\",\n    \"totalAmount\": {\n        \"value\": \"150000.00\",\n        \"currency\": \"IDR\"\n    },\n    \"additionalInfo\": {\n        \"channel\": \"VIRTUAL_ACCOUNT_BNI\"\n    }\n}",
+        "response": "{\n    \"responseCode\": \"2002700\",\n    \"responseMessage\": \"Success\",\n    \"virtualAccountData\": {\n        \"partnerServiceId\": \"646\",\n        \"customerNo\": \"646\",\n        \"virtualAccountNo\": \"9882107423124934\",\n        \"virtualAccountName\": \"UAT Test Create VA\",\n        \"virtualAccountEmail\": \"uat@test.com\",\n        \"virtualAccountPhone\": \"081234567890\",\n        \"virtualAccountTrxType\": \"C\",\n        \"trxId\": \"TRX-1771995546\",\n        \"totalAmount\": {\n            \"value\": \"150000.00\",\n            \"currency\": \"IDR\"\n        },\n        \"additionalInfo\": {\n            \"channel\": \"VIRTUAL_ACCOUNT_BNI\"\n        },\n        \"expiredDate\": \"2026-02-26T11:59:09+07:00\"\n    }\n}",
+        "notes": "Create VA berhasil tanpa X-TIMESTAMP header"
+    },
+    "11.3": {
+        "pass": true,
+        "request": "{\n    \"partnerServiceId\": \"\",\n    \"virtualAccountName\": \"Test Missing Field\",\n    \"totalAmount\": {\n        \"value\": \"100000.00\",\n        \"currency\": \"IDR\"\n    }\n}",
+        "response": "{\n    \"responseCode\": \"4002702\",\n    \"responseMessage\": \"Invalid Mandatory Field partnerServiceId,customerNo,trxId,additionalInfo.channel\"\n}",
+        "notes": "customerNo field dihilangkan"
+    },
+    "11.5": {
+        "pass": false,
+        "request": "{\n    \"partnerServiceId\": \"646\",\n    \"customerNo\": \"646\",\n    \"virtualAccountName\": \"UAT Test\",\n    \"virtualAccountEmail\": \"uat@test.com\",\n    \"virtualAccountPhone\": \"081234567890\",\n    \"trxId\": \"TRX-1771995557\",\n    \"totalAmount\": {\n        \"value\": \"100000.00\",\n        \"currency\": \"IDR\"\n    },\n    \"additionalInfo\": {\n        \"channel\": \"VIRTUAL_ACCOUNT_BNI\"\n    }\n}",
+        "response": "{\n    \"responseCode\": \"2002700\",\n    \"responseMessage\": \"Success\",\n    \"virtualAccountData\": {\n        \"partnerServiceId\": \"646\",\n        \"customerNo\": \"646\",\n        \"virtualAccountNo\": \"9882107423124936\",\n        \"virtualAccountName\": \"UAT Test\",\n        \"virtualAccountEmail\": \"uat@test.com\",\n        \"virtualAccountPhone\": \"081234567890\",\n        \"virtualAccountTrxType\": \"C\",\n        \"trxId\": \"TRX-1771995557\",\n        \"totalAmount\": {\n            \"value\": \"100000.00\",\n            \"currency\": \"IDR\"\n        },\n        \"additionalInfo\": {\n            \"channel\": \"VIRTUAL_ACCOUNT_BNI\"\n        },\n        \"expiredDate\": \"2026-02-26T11:59:18+07:00\"\n    }\n}",
+        "notes": "Duplicate X-EXTERNAL-ID: DUPLICATE-1771995554"
+    },
+    "11.1": {
+        "pass": true,
+        "request": "Token: INVALID_TOKEN_12345",
+        "response": "{\n    \"responseCode\": \"4017301\",\n    \"responseMessage\": \"Access Token Invalid\"\n}",
+        "notes": "Menggunakan access token palsu"
+    }
+}

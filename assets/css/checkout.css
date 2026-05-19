@@ -1,0 +1,157 @@
+/* Ayolinx Checkout Styles */
+.ayolinx-payment-container {
+    text-align: center;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.ayolinx-payment-container h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.ayolinx-qr-code {
+    margin: 30px 0;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.ayolinx-qr-code img {
+    max-width: 300px;
+    height: auto;
+    border: 5px solid #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.ayolinx-qr-code p {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+.ayolinx-payment-button {
+    margin: 20px 0;
+}
+
+.ayolinx-payment-button .button {
+    padding: 15px 30px;
+    font-size: 16px;
+    min-width: 200px;
+}
+
+.ayolinx-checking-status {
+    color: #2271b1;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+.ayolinx-payment-methods {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.ayolinx-payment-method {
+    padding: 15px 25px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    min-width: 120px;
+}
+
+.ayolinx-payment-method:hover {
+    border-color: #2271b1;
+    background: #f0f7ff;
+}
+
+.ayolinx-payment-method.selected {
+    border-color: #2271b1;
+    background: #2271b1;
+    color: #fff;
+}
+
+.ayolinx-payment-method img {
+    max-width: 80px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.ayolinx-virtual-account {
+    margin: 30px 0;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.ayolinx-va-number {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #2271b1;
+    margin: 15px 0;
+    font-family: monospace;
+}
+
+.ayolinx-copy-button {
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.ayolinx-expiry-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    border-radius: 4px;
+}
+
+.ayolinx-expiry-info strong {
+    color: #856404;
+}
+
+/* Loading Animation */
+.ayolinx-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0,0,0,0.1);
+    border-radius: 50%;
+    border-top-color: #2271b1;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .ayolinx-payment-container {
+        padding: 20px 15px;
+    }
+    
+    .ayolinx-qr-code img {
+        max-width: 250px;
+    }
+    
+    .ayolinx-payment-methods {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .ayolinx-payment-method {
+        min-width: 100%;
+    }
+    
+    .ayolinx-va-number {
+        font-size: 20px;
+    }
+}

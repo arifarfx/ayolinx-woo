@@ -1,0 +1,42 @@
+[
+    {
+        "test_id": "11.15",
+        "service": "Update VA",
+        "scenario": "Valid Update VA",
+        "expected": "responseCode 2002700 - Success",
+        "request": "{\"virtualAccountNo\":\"64610110048051\",\"partnerServiceId\":\"646\",\"customerNo\":\"646\",\"virtualAccountName\":\"UPDATED NAME TEST\",\"virtualAccountEmail\":\"updated@test.com\",\"totalAmount\":{\"value\":\"100000.00\",\"currency\":\"IDR\"},\"trxId\":\"UAT-UPD-1772006091\"}",
+        "response": "{\"error\":true,\"message\":\"Invalid JSON response\",\"raw_response\":\"<html>\\r\\n<head><title>405 Not Allowed<\\\/title><\\\/head>\\r\\n<body>\\r\\n<center><h1>405 Not Allowed<\\\/h1><\\\/center>\\r\\n<hr><center>nginx<\\\/center>\\r\\n<\\\/body>\\r\\n<\\\/html>\\r\\n\"}",
+        "result": "FAIL",
+        "notes": ""
+    },
+    {
+        "test_id": "11.16",
+        "service": "Update VA Status",
+        "scenario": "Change VA Status to INACTIVE",
+        "expected": "responseCode 2002700 - Success",
+        "request": "{\"virtualAccountNo\":\"64610110048051\",\"partnerServiceId\":\"646\",\"customerNo\":\"646\",\"status\":\"INACTIVE\",\"trxId\":\"UAT-UPD-1772006091\"}",
+        "response": "{\"error\":true,\"message\":\"Invalid JSON response\",\"raw_response\":\"<html>\\r\\n<head><title>405 Not Allowed<\\\/title><\\\/head>\\r\\n<body>\\r\\n<center><h1>405 Not Allowed<\\\/h1><\\\/center>\\r\\n<hr><center>nginx<\\\/center>\\r\\n<\\\/body>\\r\\n<\\\/html>\\r\\n\"}",
+        "result": "FAIL",
+        "notes": ""
+    },
+    {
+        "test_id": "11.17",
+        "service": "Update VA",
+        "scenario": "Invalid VA Number",
+        "expected": "responseCode 4042712 - Not Found",
+        "request": "{\"virtualAccountNo\":\"9999999999999999\",\"partnerServiceId\":\"646\",\"customerNo\":\"646\",\"virtualAccountName\":\"SHOULD FAIL\"}",
+        "response": "{\"error\":true,\"message\":\"Invalid JSON response\",\"raw_response\":\"<html>\\r\\n<head><title>405 Not Allowed<\\\/title><\\\/head>\\r\\n<body>\\r\\n<center><h1>405 Not Allowed<\\\/h1><\\\/center>\\r\\n<hr><center>nginx<\\\/center>\\r\\n<\\\/body>\\r\\n<\\\/html>\\r\\n\"}",
+        "result": "FAIL",
+        "notes": ""
+    },
+    {
+        "test_id": "11.18",
+        "service": "Delete VA",
+        "scenario": "Valid Delete VA",
+        "expected": "responseCode 2002700 - Success",
+        "request": "{\"virtualAccountNo\":\"8731910110048052\",\"partnerServiceId\":\"646\",\"customerNo\":\"646\",\"trxId\":\"UAT-DEL-1772006104\"}",
+        "response": "{\"error\":true,\"message\":\"Invalid JSON response\",\"raw_response\":\"<html>\\r\\n<head><title>405 Not Allowed<\\\/title><\\\/head>\\r\\n<body>\\r\\n<center><h1>405 Not Allowed<\\\/h1><\\\/center>\\r\\n<hr><center>nginx<\\\/center>\\r\\n<\\\/body>\\r\\n<\\\/html>\\r\\n\"}",
+        "result": "FAIL",
+        "notes": ""
+    }
+]
